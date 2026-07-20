@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RepositoryUrl>https://github.com/Abderrelmsd/Ferry</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/Abderrelmsd/Ferry</PackageProjectUrl>
+    <PackageId>Ferry</PackageId>
+    <Description>Bulk data import/export: streamed CSV/JSON/JSONL, Weave field mapping, batched sinks, checkpointed resumable jobs, queryable progress and CSV error reports.</Description>
+    <RootNamespace>Ferry</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.12" />
+    <PackageReference Include="Bedrock" Version="0.1.0" />
+    <PackageReference Include="Mesh" Version="0.1.0" />
+    <PackageReference Include="Weave" Version="0.1.0" />
+    <PackageReference Include="Silo" Version="0.1.0" />
+    <PackageReference Include="Metronome" Version="0.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ferry.Tests" />
+  </ItemGroup>
+</Project>

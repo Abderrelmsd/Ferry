@@ -17,6 +17,7 @@
     <PackageReference Include="Weave" Version="0.1.0" />
     <PackageReference Include="Silo" Version="0.1.0" />
     <PackageReference Include="Metronome" Version="0.1.0" />
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Ferry.Tests" />

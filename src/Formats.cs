@@ -15,7 +15,61 @@ internal static class RecordReaders
         DataFormat.Csv => ReadCsv(input, csv, ct),
         DataFormat.JsonLines => ReadJsonLines(input, ct),
         DataFormat.Json => ReadJsonArray(input, ct),
+        DataFormat.Xlsx => ReadXlsx(input, csv, ct),
         _ => throw new FerryException($"Unsupported format {format}."),
+    };
+
+    // ---- XLSX (the first worksheet; the workbook is loaded whole, so keep imports to sizes people upload) -------------
+
+    public static async IAsyncEnumerable<SourceRecord> ReadXlsx(Stream input, CsvOptions o, [EnumeratorCancellation] CancellationToken ct)
+    {
+        var buffer = new MemoryStream();
+        await input.CopyToAsync(buffer, ct);
+        buffer.Position = 0;
+        ClosedXML.Excel.XLWorkbook workbook;
+        try { workbook = new ClosedXML.Excel.XLWorkbook(buffer); }
+        catch (Exception ex) when (ex is not OperationCanceledException) { throw new FerryException("Unreadable XLSX: " + ex.Message); }
+
+        using (workbook)
+        {
+            var sheet = workbook.Worksheets.FirstOrDefault() ?? throw new FerryException("The workbook has no worksheet.");
+            var used = sheet.RangeUsed();
+            if (used is null) yield break;
+            var width = used.ColumnCount();
+            string[]? header = null;
+            long row = 0;
+            foreach (var line in used.Rows())
+            {
+                ct.ThrowIfCancellationRequested();
+                var cells = Enumerable.Range(1, width).Select(i => CellText(line.Cell(i))).ToArray();
+                if (header is null && o.HasHeader)
+                {
+                    header = cells.Select(h => h.Trim()).ToArray();
+                    if (header.Any(string.IsNullOrEmpty) || header.Distinct(StringComparer.OrdinalIgnoreCase).Count() != header.Length)
+                        throw new FerryException("The worksheet's first row must have unique, non-empty column names.");
+                    continue;
+                }
+
+                if (cells.All(string.IsNullOrEmpty)) continue;
+                header ??= Enumerable.Range(1, width).Select(i => "col" + i).ToArray();
+                row++;
+                var obj = new JsonObject();
+                for (var i = 0; i < header.Length; i++) obj[header[i]] = cells[i];
+                yield return new SourceRecord(row, obj, null);
+            }
+        }
+    }
+
+    // Text as people see it, in a form the mapping transforms parse: dates as ISO 8601, numbers in invariant form.
+    private static string CellText(ClosedXML.Excel.IXLCell cell) => cell.Value.Type switch
+    {
+        ClosedXML.Excel.XLDataType.Blank => "",
+        ClosedXML.Excel.XLDataType.Number => cell.Value.GetNumber().ToString(System.Globalization.CultureInfo.InvariantCulture),
+        ClosedXML.Excel.XLDataType.DateTime => cell.Value.GetDateTime() is var d && d.TimeOfDay == TimeSpan.Zero
+            ? d.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)
+            : d.ToString("yyyy-MM-ddTHH:mm:ss", System.Globalization.CultureInfo.InvariantCulture),
+        ClosedXML.Excel.XLDataType.Boolean => cell.Value.GetBoolean() ? "true" : "false",
+        _ => cell.GetFormattedString(),
     };
 
     // ---- CSV (RFC 4180: quotes, doubled quotes, embedded newlines, CRLF or LF, BOM) -----------------------------
@@ -141,6 +195,7 @@ internal static class RecordWriters
 {
     public static IRecordWriter Create(DataFormat format, Stream output, CsvOptions csv, IReadOnlyList<string>? columns) => format switch
     {
+        DataFormat.Xlsx => throw new FerryException("XLSX is read, not written: export CSV, or render a workbook with Kiln."),
         DataFormat.Csv => new CsvWriter(output, csv, columns),
         DataFormat.JsonLines => new JsonLinesWriter(output),
         DataFormat.Json => new JsonArrayWriter(output),

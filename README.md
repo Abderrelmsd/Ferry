@@ -41,7 +41,15 @@ Event: `ferry.job-finished`.
 
 ## Streaming, never loading
 
-Inputs are read record by record: CSV (an RFC 4180 reader that handles quotes, escaped quotes, embedded newlines, BOM and CRLF), JSON Lines, and a top-level JSON array. Rows go to the sink in batches (`BatchSize`, default 500). Exports pull from an `IAsyncEnumerable` and write straight to a temporary file. Only one batch is in memory, and the error report and export are spooled to temporary files.
+Inputs are read record by record: XLSX aside, CSV (an RFC 4180 reader that handles quotes, escaped quotes, embedded newlines, BOM and CRLF), JSON Lines, and a top-level JSON array. Rows go to the sink in batches (`BatchSize`, default 500). Exports pull from an `IAsyncEnumerable` and write straight to a temporary file. Only one batch is in memory, and the error report and export are spooled to temporary files.
+
+## Reading without a job
+
+`IFerryReader.PreviewAsync(stream, format)` returns the columns, the first rows and the malformed ones, for an import screen to show
+before the user maps the columns; `ReadAsync` streams every record. Neither needs a job or a file store.
+
+XLSX is read from the first worksheet (the first row names the columns, blank rows are skipped, dates come out as ISO 8601 and numbers
+in invariant form). A workbook is loaded whole, so keep XLSX to the sizes people upload; export is CSV or JSON (Kiln renders workbooks).
 
 ## Mapping
 

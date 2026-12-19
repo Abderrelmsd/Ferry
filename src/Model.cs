@@ -10,7 +10,8 @@ public enum FerryKind { Import, Export }
 
 public enum FerryStatus { Queued = 0, Running = 1, Succeeded = 2, SucceededWithErrors = 3, Failed = 4, Cancelled = 5 }
 
-public enum DataFormat { Csv, JsonLines, Json }
+/// <summary>File formats. <see cref="Xlsx"/> is read (its first worksheet), not written.</summary>
+public enum DataFormat { Csv, JsonLines, Json, Xlsx }
 
 public sealed class CsvOptions
 {
@@ -89,6 +90,19 @@ public sealed record ImportRow(long RowNumber, JsonObject Data);
 
 /// <param name="Error">Why this row was rejected.</param>
 public sealed record RowError(long RowNumber, string Error);
+
+/// <summary>The first rows of a file, read without a job: what an import screen shows before the user maps the columns.</summary>
+public sealed record FilePreview(IReadOnlyList<string> Columns, IReadOnlyList<JsonObject> Rows, IReadOnlyList<RowError> Errors, bool HasMore);
+
+/// <summary>Reads files without a job or file store: a preview of the first rows, or every record of a stream.</summary>
+public interface IFerryReader
+{
+    /// <summary>The columns and first <paramref name="rows"/> rows (malformed ones as errors). Throws <see cref="FerryException"/> for an unreadable file.</summary>
+    Task<FilePreview> PreviewAsync(Stream input, DataFormat format, CsvOptions? csv = null, int rows = 20, CancellationToken cancellationToken = default);
+
+    /// <summary>Every record in order: its row number and fields, or its parse error.</summary>
+    IAsyncEnumerable<(long RowNumber, JsonObject? Data, string? Error)> ReadAsync(Stream input, DataFormat format, CsvOptions? csv = null, CancellationToken cancellationToken = default);
+}
 
 public sealed record ImportContext(Guid JobId, string TenantId, string JobName);
 

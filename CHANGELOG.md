@@ -6,6 +6,7 @@ All notable changes to Ferry are recorded here. The format follows [Keep a Chang
 
 ### Changed
 
+- Now includes the work from the feature branches (`feature/csv-text`, `feature/preview-xlsx`); the package version is 0.2.1. Earlier history lives on those branches.
 - NuGet package ID is now `Abderrelmsd.Ferry` (the `Abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
 - Internal package references aligned to the versions now in this set: Bedrock 0.1.0 to 0.4.1, Silo 0.1.0 to 0.2.1.
 

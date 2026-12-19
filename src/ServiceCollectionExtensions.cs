@@ -27,6 +27,7 @@ public static class ServiceCollectionExtensions
         services.TryAddSingleton<IFerryQueue>(sp => sp.GetRequiredService<ChannelFerryQueue>());
         services.TryAddSingleton<FerryEngine>();
         services.TryAddSingleton<IFerry>(sp => sp.GetRequiredService<FerryEngine>());
+        services.TryAddSingleton<IFerryReader, FerryReader>();
         services.AddHostedService<FerryWorker>();
         return services;
     }

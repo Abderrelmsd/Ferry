@@ -4,6 +4,10 @@ All notable changes to Ferry are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Changed
+
+- Internal package references aligned to the versions now in this set: Bedrock 0.1.0 to 0.4.1, Silo 0.1.0 to 0.2.1.
+
 ### Added
 
 - GitHub Actions workflow that restores, builds, tests and packs on every push and pull request.

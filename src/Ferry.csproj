@@ -17,7 +17,7 @@
     <PackageReference Include="Abderrelmsd.Mesh" Version="0.3.0" />
     <PackageReference Include="Abderrelmsd.Weave" Version="0.3.0" />
     <PackageReference Include="Abderrelmsd.Silo" Version="0.2.1" />
-    <PackageReference Include="Abderrelmsd.Metronome" Version="0.1.0" />
+    <PackageReference Include="Abderrelmsd.Metronome" Version="0.1.1" />
     <PackageReference Include="ClosedXML" Version="0.105.1" />
   </ItemGroup>
   <ItemGroup>

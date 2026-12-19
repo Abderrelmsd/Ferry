@@ -4,6 +4,7 @@
     <PackageProjectUrl>https://github.com/Abderrelmsd/Ferry</PackageProjectUrl>
     <PackageId>Ferry</PackageId>
     <Description>Bulk data import/export: streamed CSV/JSON/JSONL, Weave field mapping, batched sinks, checkpointed resumable jobs, queryable progress and CSV error reports.</Description>
+    <PackageTags>dotnet;csharp;import;export;csv;etl;data-migration</PackageTags>
     <RootNamespace>Ferry</RootNamespace>
   </PropertyGroup>
   <ItemGroup>

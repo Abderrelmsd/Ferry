@@ -7,7 +7,7 @@ Use it when a customer needs to upload ten thousand rows of customers, or export
 ## Install
 
 ```bash
-dotnet add package abderrelmsd.Ferry
+dotnet add package Abderrelmsd.Ferry
 ```
 
 ## Quick start

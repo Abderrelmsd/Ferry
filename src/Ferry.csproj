@@ -10,11 +10,11 @@
   <ItemGroup>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="11.0.1" />
-    <PackageReference Include="Abderrelmsd.Bedrock" Version="0.5.0" />
-    <PackageReference Include="Abderrelmsd.Mesh" Version="0.3.0" />
-    <PackageReference Include="Abderrelmsd.Weave" Version="0.3.0" />
-    <PackageReference Include="Abderrelmsd.Silo" Version="0.2.1" />
-    <PackageReference Include="Abderrelmsd.Metronome" Version="0.1.1" />
+    <PackageReference Include="Abderrelmsd.Bedrock" Version="0.6.0" />
+    <PackageReference Include="Abderrelmsd.Mesh" Version="0.4.1" />
+    <PackageReference Include="Abderrelmsd.Weave" Version="0.4.1" />
+    <PackageReference Include="Abderrelmsd.Silo" Version="0.4.1" />
+    <PackageReference Include="Abderrelmsd.Metronome" Version="0.2.0" />
     <PackageReference Include="ClosedXML" Version="0.105.1" />
   </ItemGroup>
   <ItemGroup>
